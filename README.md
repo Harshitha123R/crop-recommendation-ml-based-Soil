@@ -1,12 +1,14 @@
-# AI-Powered Location Recommendation Agent
+# 🤖 AI-Powered Location Recommendation Agent
 
-An intelligent location recommendation system built using Node.js and Google Gemini.
+An intelligent location recommendation system built using **Node.js, Google Gemini, Google Places API, Google Distance Matrix API, and BigQuery**.
 
-The application integrates Google Places API, Google Distance Matrix API, and BigQuery to retrieve location information, calculate distances, and generate AI-powered recommendations based on user queries.
+The application accepts natural-language queries from users, retrieves relevant location information, calculates distances and estimated travel times, and uses Google's Gemini LLM to generate intelligent location recommendations.
 
-It helps users discover relevant places such as cafes, restaurants, gyms, parks, museums, and malls through an interactive command-line interface.
+Users can explore places such as cafes, restaurants, gyms, parks, museums, and malls through an interactive command-line interface.
 
-## Problem Statement
+---
+
+## 📌 Problem Statement
 
 Finding suitable places based on location, category, and accessibility can be challenging when information is scattered across multiple platforms.
 
@@ -14,20 +16,64 @@ Traditional location searches often provide lists of places without sufficient c
 
 This project addresses that challenge by combining location-based APIs, distance calculations, cloud-based data storage, and a Large Language Model (LLM) to provide more informative and context-aware location recommendations.
 
-## Key Features
+---
+
+## ✨ Key Features
 
 - **AI-Powered Recommendations:** Uses Google Gemini to generate intelligent and contextual location recommendations.
-- **Location Search:** Retrieves places based on user queries, categories, and specified areas.
+- **Location-Based Search:** Retrieves places based on user queries, categories, and specified areas.
 - **Google Places Integration:** Fetches real-world location information using Google Places API.
 - **Distance Calculation:** Uses Google Distance Matrix API to calculate distances and estimated travel times.
 - **BigQuery Integration:** Provides a fallback data source when location results are unavailable through Google Places.
-- **Interactive CLI:** Allows users to enter natural-language queries through a command-line interface.
+- **Interactive Command-Line Interface:** Allows users to enter natural-language queries.
 - **Multiple Categories:** Supports searches for cafes, restaurants, gyms, parks, museums, and malls.
+- **Fallback Mechanism:** Uses stored location data when the primary location search does not return results.
 
+---
 
-## System Architecture
+## 🏗️ System Architecture
 
-The AI Location Recommendation Agent follows a multi-stage workflow:
+The AI Location Recommendation Agent follows a multi-stage workflow.
+
+### Architecture Workflow
+
+```text
+             User Query
+                 |
+                 v
+          Query Processing
+                 |
+                 v
+         Category & Area
+             Extraction
+                 |
+                 v
+         Google Places API
+                 |
+          Results Available?
+             /       \
+           Yes        No
+            |          |
+            |          v
+            |       BigQuery
+            |       Fallback
+            |          |
+            +----+-----+
+                 |
+                 v
+          Distance Matrix API
+                 |
+                 v
+             Gemini AI
+                 |
+                 v
+       Intelligent Analysis
+                 |
+                 v
+        Recommendations
+```
+
+### Workflow Explanation
 
 1. **User Input:** Accepts natural-language location queries through the command-line interface.
 2. **Query Processing:** Identifies the requested location category and area.
@@ -35,120 +81,127 @@ The AI Location Recommendation Agent follows a multi-stage workflow:
 4. **Fallback Mechanism:** Queries BigQuery when Google Places does not return suitable results.
 5. **Distance Calculation:** Uses Google Distance Matrix API to calculate distances and estimated travel times.
 6. **AI Processing:** Sends the retrieved information to Google Gemini for intelligent analysis.
-7. **Recommendation Output:** Displays relevant location recommendations and AI-generated insights to the user.
-
-### Architecture Workflow
-
-User Query → Query Processing → Google Places API → BigQuery (Fallback) → Distance Calculation → Gemini AI → Recommendations
-
-
-## Architecture
-
-- **Data Sources**: Google Places API, BigQuery, Google Distance Matrix
-- **LLM**: Google Gemini API
-- **Runtime**: Node.js with async/await
+7. **Recommendation Output:** Displays relevant location recommendations and AI-generated insights.
 
 ---
 
-## Prerequisites
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Backend runtime environment |
+| JavaScript | Application development |
+| Google Gemini API | AI-powered analysis and recommendations |
+| Google Places API | Retrieving location information |
+| Google Distance Matrix API | Calculating distances and travel times |
+| Google BigQuery | Cloud-based data storage and fallback retrieval |
+| Axios | Making HTTP requests |
+| dotenv | Managing environment variables |
+| readline-sync | Interactive command-line input |
+
+### Development Tools
+
+- Visual Studio Code
+- Google Cloud Console
+- Google AI Studio
+- Git and GitHub
+- npm
+
+---
+
+## 📂 Project Structure
+
+```text
+AI-Location-Agent/
+│
+├── index.js
+│
+├── src/
+│   ├── geminiAgent.js
+│   ├── places.js
+│   ├── agent.js
+│   └── tools.js
+│
+├── .env
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+### File Description
+
+| File | Description |
+|---|---|
+| `index.js` | Application entry point and command-line interface |
+| `geminiAgent.js` | Handles API integration and Gemini-based analysis |
+| `places.js` | Contains category mappings and location utilities |
+| `agent.js` | Original agent implementation |
+| `tools.js` | Original supporting tools |
+| `.env` | Stores API credentials and configuration |
+| `package.json` | Contains project dependencies and metadata |
+| `README.md` | Project documentation |
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Before running the application, ensure you have:
 
 - Node.js (v16 or higher)
 - npm or yarn
-- Google Cloud Account with billing enabled
+- Google Cloud account
+- Google Gemini API key
+- Google Maps API key
+- BigQuery access and appropriate authentication
 - Internet connection
 
----
+### Step 1: Clone the Repository
 
-## Complete Setup Instructions
+```bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
 
-### PART 1: Create Google Cloud Project
+Replace the placeholders with your actual GitHub repository URL and project directory.
 
-#### Step 1.1: Create a New Project
+### Step 2: Create a Google Cloud Project
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Click the **project dropdown** at the top (shows "Select a Project")
-3. Click **NEW PROJECT**
-4. Enter:
-   - **Project name**: `location-agent` (or any name)
-   - **Organization**: Leave blank (or select your org)
-5. Click **CREATE**
-6. Wait 1-2 minutes for the project to initialize
-7. You should now see your project in the dropdown
+1. Open Google Cloud Console.
+2. Create a new project.
+3. Give your project a suitable name.
+4. Enable billing if required by the selected APIs.
 
-#### Step 1.2: Enable Billing
+### Step 3: Enable Required APIs
 
-1. In Google Cloud Console, go to **Billing**
-2. Click **Link a Billing Account**
-3. Select or create a billing account
-4. Click **LINK BILLING ACCOUNT**
+Navigate to APIs & Services → Library.
 
-**Note**: Google Cloud provides free credits. You won't be charged unless you exceed free tier limits.
+Enable the following APIs:
 
----
+- Places API
+- Distance Matrix API
+- BigQuery API
+- Generative Language API
 
-### PART 2: Enable Required APIs
+### Step 4: Generate Google Maps API Key
 
-Go to **APIs & Services > Library** in Google Cloud Console. For each API below, search, click it, and press **ENABLE**.
+1. Navigate to APIs & Services → Credentials.
+2. Select Create Credentials.
+3. Choose API Key.
+4. Generate your API key.
+5. Restrict the key to the required Google Maps APIs.
 
-#### Enable Google Places API
-1. Search for: **Places API**
-2. Click result → **ENABLE**
-3. Wait for confirmation
+This key will be used as `GOOGLE_MAPS_API_KEY`.
 
-#### Enable Google Distance Matrix API
-1. Search for: **Distance Matrix API**
-2. Click result → **ENABLE**
-3. Wait for confirmation
+### Step 5: Configure BigQuery
 
-#### Enable BigQuery API
-1. Search for: **BigQuery API**
-2. Click result → **ENABLE**
-3. Wait for confirmation
+1. Open BigQuery in Google Cloud Console.
+2. Create a dataset named `workshop_data`.
+3. Create a table named `bangalore_places`.
 
----
-
-### PART 3: Create and Configure API Key
-
-#### Step 3.1: Generate API Key
-
-1. Go to **APIs & Services > Credentials** in Google Cloud Console
-2. Click **+ CREATE CREDENTIALS** → **API Key**
-3. A popup shows your API key — **COPY IT** (looks like `AIza...`)
-4. Click **RESTRICT KEY** on the popup
-
-#### Step 3.2: Restrict API Key
-
-1. Under **API restrictions**, select **Restrict key**
-2. In the dropdown, select these APIs:
-   - Google Places API
-   - Distance Matrix API
-3. Click **SAVE**
-
-This is your `GOOGLE_MAPS_API_KEY`.
-
----
-
-### PART 4: Set Up BigQuery
-
-#### Step 4.1: Create a BigQuery Dataset
-
-1. Go to **BigQuery** in Google Cloud Console (left sidebar)
-2. Click on your **Project ID** in the left panel
-3. Click **+ CREATE DATASET**
-4. Fill in:
-   - **Dataset ID**: `workshop_data`
-   - **Data location**: `asia-south1` (for Bangalore)
-   - Leave other settings as default
-5. Click **CREATE DATASET**
-
-#### Step 4.2: Create a Table
-
-1. Click on the **workshop_data** dataset
-2. Click **+ CREATE TABLE**
-3. Fill in:
-   - **Table name**: `bangalore_places`
-   - Under **Schema**, click **EDIT AS TEXT**
-4. Paste this JSON schema:
+Use the following schema:
 
 ```json
 [
@@ -160,126 +213,103 @@ This is your `GOOGLE_MAPS_API_KEY`.
 ]
 ```
 
-5. Click **CREATE TABLE**
+You can insert sample location records containing:
 
-#### Step 4.3: Insert Sample Data
+- Place name
+- Category
+- Latitude
+- Longitude
+- Area
 
-1. Go to your **bangalore_places** table
-2. Click the **INSERT ROWS** button at the top
-3. Paste this data (or click **View data** → **Add row** manually):
+For example:
 
-**Sample Cafes:**
-```
-Third Wave Coffee, cafe, 13.0369, 77.6249, Indiranagar
-Matteo Coffea, cafe, 13.1853, 77.5957, Church Street
-The Hole in the Wall Cafe, cafe, 13.0282, 77.6245, Koramangala
-```
+| Name | Category | Area |
+|---|---|---|
+| Third Wave Coffee | Cafe | Indiranagar |
+| The Hole in the Wall Cafe | Cafe | Koramangala |
+| Cult Fitness | Gym | Indiranagar |
+| Lalbagh Botanical Garden | Park | Basavanagudi |
+| Cubbon Park | Park | Central Bangalore |
 
-**Sample Gyms:**
-```
-Cult Fitness, gym, 13.0369, 77.6249, Indiranagar
-Gold's Gym, gym, 13.0282, 77.6245, Koramangala
-Snap Fitness, gym, 13.1720, 77.5939, Jayanagar
-```
+Configure the appropriate Google Cloud authentication and BigQuery permissions for your application.
 
-**Sample Parks:**
-```
-Cubbon Park, park, 13.1939, 77.5941, Central Bangalore
-Lalbagh Botanical Garden, park, 13.2352, 77.5845, Basavanagudi
-JP Park, park, 13.0760, 77.5631, Mathikere
-```
+### Step 6: Configure Gemini API
 
-To insert via UI:
-1. In BigQuery console, click **INSERT ROWS**
-2. Fill in columns manually for each row
+1. Open Google AI Studio.
+2. Generate a Gemini API key.
+3. Enable the required API for your Google Cloud project.
+4. Store the generated key securely.
 
----
+This key will be used as `GEMINI_API_KEY`.
 
-### PART 5: Set Up Gemini API
+### Step 7: Configure Environment Variables
 
-#### Step 5.1: Enable Generative Language API
-
-1. Go to **APIs & Services > Library**
-2. Search for: **Generative Language API**
-3. Click result → **ENABLE**
-
-#### Step 5.2: Get Gemini API Key
-
-1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Click **CREATE API KEY** → **Create new secret key in Google Cloud**
-3. **COPY the API key** displayed (starts with `AIza...`)
-
-This is your `GEMINI_API_KEY`.
-
----
-
-### PART 6: Create `.env` File
-
-Create a file named `.env` in the project root directory:
+Create a `.env` file in the project root directory.
 
 ```env
-# Google Cloud Project Configuration
-PROJECT_ID=your-project-id-here
+# Google Cloud Configuration
+PROJECT_ID=your-project-id
 
-# BigQuery
+# BigQuery Configuration
 DATASET=workshop_data
 TABLE=bangalore_places
 
-# Google Maps APIs
-GOOGLE_MAPS_API_KEY=your-google-maps-api-key-here
+# Google Maps Configuration
+GOOGLE_MAPS_API_KEY=your-google-maps-api-key
 
-# Gemini LLM
-GEMINI_API_KEY=your-gemini-api-key-here
-GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent
+# Gemini Configuration
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_API_URL=your-current-gemini-api-endpoint
 ```
 
-**Where to get each value:**
-- `PROJECT_ID`: Top-left of Google Cloud Console (after "Google Cloud")
-- `GOOGLE_MAPS_API_KEY`: From Step 3.1
-- `GEMINI_API_KEY`: From Step 5.2
+Replace the placeholder values with your actual credentials and configuration.
 
-**Replace `your-...` with your actual values!**
+**Important:** Never upload your `.env` file or expose API keys publicly.
 
----
+### Step 8: Install Dependencies
 
-### PART 7: Install Dependencies
-
-Open terminal in the project directory and run:
+Open the terminal in your project directory and execute:
 
 ```bash
 npm install
 ```
 
-This installs:
-- `axios` — HTTP requests
-- `dotenv` — Load `.env` variables
-- `@google-cloud/bigquery` — BigQuery client
-- `readline-sync` — Interactive CLI
+This installs the dependencies specified in `package.json`.
 
----
-
-### PART 8: Run the Agent
+### Step 9: Run the Application
 
 ```bash
 node index.js
 ```
 
-You should see:
-```
-AI Location Agent - Bangalore Workshop Edition
-Try: cafes in Indiranagar, gyms in Bangalore, parks in Bangalore, museums, malls
-Type "exit" to quit.
-
-Query: 
-```
-
 ---
 
-## Example Queries
+## 💻 Usage
 
-Type any of these at the `Query:` prompt:
+After successfully starting the application, you should see an interactive command-line interface.
 
+Example:
+
+```text
+AI Location Agent - Bangalore Workshop Edition
+
+Try:
+cafes in Indiranagar
+gyms in Bangalore
+parks in Bangalore
+museums
+malls
+
+Type "exit" to quit.
+
+Query:
 ```
+
+### Example Queries
+
+Users can enter queries such as:
+
+```text
 cafes in Indiranagar
 gyms in Bangalore
 parks in Whitefield
@@ -288,143 +318,108 @@ museums
 malls in HSR
 ```
 
-**Expected Output:**
-```
-Top cafes in Indiranagar:
+### Expected Output
 
-1. Third Wave Coffee – 0.5 km (3 mins)
-2. [Another cafe] – 1.2 km (5 mins)
-3. [Another cafe] – 1.8 km (7 mins)
+The application is designed to display:
 
-Why:
-These cafes are in accessible, high-demand areas...
-[Gemini's intelligent analysis]
-
-Note: Indiranagar has several options. Competition is balanced.
-```
+- Relevant location recommendations.
+- Distance information.
+- Estimated travel times.
+- AI-generated analysis.
+- Contextual insights about the recommended locations.
 
 ---
 
-## File Structure
+## 🔄 How It Works
 
-```
-.
-├── index.js                 # Entry point / CLI
-├── src/
-│   ├── geminiAgent.js      # Main agent (fetches APIs, calls Gemini)
-│   ├── places.js           # Category mappings & utilities
-│   ├── agent.js            # Original agent (backup)
-│   └── tools.js            # Original tools (backup)
-├── .env                     # Environment variables (create this)
-├── package.json            # Dependencies
-└── README.md               # This file
-```
+The application combines multiple data sources and AI capabilities to generate recommendations.
 
----
+**1. User Query Processing**
 
-## How It Works
+The user enters a natural-language query through the command-line interface.
 
-```
-User Query
-    ↓
-Parse Category & Area (places.js)
-    ↓
-Fetch from Google Places API
-    ↓ (if empty, fallback to)
-Query BigQuery Dataset
-    ↓
-Call Google Distance Matrix API (for each place)
-    ↓
-Format Data & Create Prompt
-    ↓
-Call Gemini API (generate analysis)
-    ↓
-Display Results to User
-```
+**2. Location Data Retrieval**
+
+Google Places API retrieves relevant places based on the requested category and location.
+
+**3. BigQuery Fallback**
+
+If the primary search does not return suitable results, the application uses BigQuery as an alternative data source.
+
+**4. Distance and Travel Information**
+
+Google Distance Matrix API provides distance and estimated travel-time information.
+
+**5. AI-Based Analysis**
+
+The retrieved information is passed to Google Gemini, which generates contextual analysis and recommendations.
+
+**6. Final Output**
+
+The application presents the processed location information and AI-generated insights to the user.
 
 ---
 
-## Troubleshooting
+## 🐛 Troubleshooting
 
-### Error: "GOOGLE_MAPS_API_KEY is required"
-- ✅ Check `.env` file exists
-- ✅ Verify `GOOGLE_MAPS_API_KEY=...` is filled in
-- ✅ Confirm Places API & Distance Matrix API are **ENABLED**
-- ✅ Check billing is enabled on your project
-
-### Error: "GEMINI_API_URL and GEMINI_API_KEY are required"
-- ✅ Add both to `.env`
-- ✅ Verify Generative Language API is **ENABLED**
-- ✅ Confirm keys are copied correctly (no extra spaces)
-
-### Error: "ProjectNotFound" from BigQuery
-- ✅ Verify `PROJECT_ID` in `.env` matches your project
-- ✅ Confirm `DATASET=workshop_data` and `TABLE=bangalore_places` exist
-- ✅ Check BigQuery API is **ENABLED**
-
-### Error: "UNAUTHENTICATED" from Gemini
-- ✅ Verify `GEMINI_API_KEY` is correct
-- ✅ Regenerate key at [Google AI Studio](https://makersuite.google.com/app/apikey)
-- ✅ Confirm Generative Language API is **ENABLED**
-
-### No results returned
-- ✅ Verify Google Places API is **ENABLED**
-- ✅ Try query: `"cafes in Bangalore"` (be specific)
-- ✅ Check BigQuery has sample data inserted
-- ✅ Check internet connection
+| Error | Possible Solution |
+|---|---|
+| GOOGLE_MAPS_API_KEY is required | Check the `.env` file and verify the API key. |
+| GEMINI_API_KEY is required | Verify the Gemini API key and environment configuration. |
+| ProjectNotFound | Check the Google Cloud project ID. |
+| UNAUTHENTICATED | Verify API credentials and authentication configuration. |
+| No results returned | Check API availability, query format, and BigQuery sample data. |
+| BigQuery permission error | Verify authentication and dataset permissions. |
 
 ---
 
-## API Quota & Costs
+## 🔐 Security Considerations
 
-| API | Free Tier | Cost |
-|-----|-----------|------|
-| Google Places | 100 free requests/month | ~$7-17 per 1K requests |
-| Distance Matrix | 100 free requests/month | ~$5 per 1K requests |
-| BigQuery | 1 TB/month free | ~$6.25 per TB scanned |
-| Gemini API | Various free limits | Variable token pricing |
-
-Monitor usage in Google Cloud Console → **Billing**.
+- Store API keys in environment variables.
+- Never commit `.env` files to GitHub.
+- Restrict API keys to the required services.
+- Configure appropriate Google Cloud IAM permissions.
+- Monitor API usage and billing.
+- Avoid exposing credentials in source code or screenshots.
 
 ---
 
-## Quick Reference
+## 🚀 Future Enhancements
 
-### Common Queries
-```bash
-node index.js
-# At the Query: prompt, try:
-cafes in Indiranagar
-gyms in Bangalore
-parks
-restaurants in Whitefield
-museums
-malls
-```
+Potential improvements include:
 
-### Stop the Agent
-```
-Type: exit
-```
-
-### Modify Queries
-Edit [places.js](src/places.js) to add more categories or aliases.
+- Developing a web-based user interface.
+- Adding interactive maps to display recommended locations.
+- Supporting personalized recommendations based on user preferences.
+- Improving natural-language query understanding.
+- Adding more location categories and data sources.
+- Implementing caching to reduce repeated API requests.
+- Enhancing recommendation ranking using distance, ratings, and user preferences.
 
 ---
 
-## Environment Variables Reference
+## 📚 Learning Outcomes
 
-| Variable | Example | Required |
-|----------|---------|----------|
-| `PROJECT_ID` | `location-agent-adk` | ✓ |
-| `DATASET` | `workshop_data` | ✓ |
-| `TABLE` | `bangalore_places` | ✓ |
-| `GOOGLE_MAPS_API_KEY` | `AIza...` | ✓ |
-| `GEMINI_API_KEY` | `AIza...` | ✓ |
-| `GEMINI_API_URL` | `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent` | ✓ |
+This project provides practical experience in:
+
+- Building Node.js applications.
+- Integrating multiple third-party APIs.
+- Working with Large Language Models (LLMs).
+- Implementing AI-powered recommendation workflows.
+- Using Google Cloud services and BigQuery.
+- Managing environment variables and API credentials.
+- Designing multi-source data retrieval systems.
 
 ---
 
-## License
+## 📄 License
 
-MIT
+This project is licensed under the MIT License.
+
+---
+
+## 👩‍💻 Author
+
+Developed as an AI-based location recommendation project using Node.js, Google Cloud services, and Gemini.
+
+**GitHub:** Harshitha123R
