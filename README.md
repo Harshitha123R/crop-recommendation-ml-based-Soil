@@ -1,6 +1,12 @@
-# AI Location Agent with Gemini
+# AI-Powered Location Recommendation Agent
 
-A Node.js application that fetches location data from multiple APIs (Google Places, BigQuery, Distance Matrix) and uses the Gemini LLM model to provide intelligent location recommendations.
+An intelligent location recommendation system built using Node.js and Google Gemini.
+
+The application integrates Google Places API, Google Distance Matrix API, and BigQuery to retrieve location information, calculate distances, and generate AI-powered recommendations based on user queries.
+
+It helps users discover relevant places such as cafes, restaurants, gyms, parks, museums, and malls through an interactive command-line interface.
+
+
 
 ## Architecture
 
