@@ -14,6 +14,15 @@ Traditional location searches often provide lists of places without sufficient c
 
 This project addresses that challenge by combining location-based APIs, distance calculations, cloud-based data storage, and a Large Language Model (LLM) to provide more informative and context-aware location recommendations.
 
+## Key Features
+
+- **AI-Powered Recommendations:** Uses Google Gemini to generate intelligent and contextual location recommendations.
+- **Location Search:** Retrieves places based on user queries, categories, and specified areas.
+- **Google Places Integration:** Fetches real-world location information using Google Places API.
+- **Distance Calculation:** Uses Google Distance Matrix API to calculate distances and estimated travel times.
+- **BigQuery Integration:** Provides a fallback data source when location results are unavailable through Google Places.
+- **Interactive CLI:** Allows users to enter natural-language queries through a command-line interface.
+- **Multiple Categories:** Supports searches for cafes, restaurants, gyms, parks, museums, and malls.
 
 
 ## Architecture
