@@ -6,6 +6,14 @@ The application integrates Google Places API, Google Distance Matrix API, and Bi
 
 It helps users discover relevant places such as cafes, restaurants, gyms, parks, museums, and malls through an interactive command-line interface.
 
+## Problem Statement
+
+Finding suitable places based on location, category, and accessibility can be challenging when information is scattered across multiple platforms.
+
+Traditional location searches often provide lists of places without sufficient contextual recommendations or intelligent analysis.
+
+This project addresses that challenge by combining location-based APIs, distance calculations, cloud-based data storage, and a Large Language Model (LLM) to provide more informative and context-aware location recommendations.
+
 
 
 ## Architecture
