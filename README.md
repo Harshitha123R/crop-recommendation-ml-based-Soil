@@ -25,6 +25,23 @@ This project addresses that challenge by combining location-based APIs, distance
 - **Multiple Categories:** Supports searches for cafes, restaurants, gyms, parks, museums, and malls.
 
 
+## System Architecture
+
+The AI Location Recommendation Agent follows a multi-stage workflow:
+
+1. **User Input:** Accepts natural-language location queries through the command-line interface.
+2. **Query Processing:** Identifies the requested location category and area.
+3. **Data Retrieval:** Fetches relevant places using Google Places API.
+4. **Fallback Mechanism:** Queries BigQuery when Google Places does not return suitable results.
+5. **Distance Calculation:** Uses Google Distance Matrix API to calculate distances and estimated travel times.
+6. **AI Processing:** Sends the retrieved information to Google Gemini for intelligent analysis.
+7. **Recommendation Output:** Displays relevant location recommendations and AI-generated insights to the user.
+
+### Architecture Workflow
+
+User Query → Query Processing → Google Places API → BigQuery (Fallback) → Distance Calculation → Gemini AI → Recommendations
+
+
 ## Architecture
 
 - **Data Sources**: Google Places API, BigQuery, Google Distance Matrix
